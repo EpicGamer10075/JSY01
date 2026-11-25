@@ -51,6 +51,7 @@ import org.unocapstone.dragonslair.Settings;
 import org.unocapstone.dragonslair.TagOrder;
 import org.unocapstone.dragonslair.Title;
 import org.unocapstone.dragonslair.controllers.Controller.CURRENT_PAGE;
+import org.unocapstone.dragonslair.controllers.PreviousCustomersController.CustomerTitleRecord;
 import org.unocapstone.dragonslair.ui.AlertBox;
 import org.unocapstone.dragonslair.ui.ConfirmBox;
 import org.zeroturnaround.zip.ZipUtil;
@@ -279,6 +280,8 @@ public class Controller implements Initializable {
     private Text titleDateFlaggedNoticeText;
     @FXML
     private Text titleNumberRequestsText;
+    @FXML
+    private Text titleTotalRequestsText;
 
     @FXML
     private Button editTitleButton;
@@ -358,6 +361,8 @@ public class Controller implements Initializable {
     @FXML
     private Text modeText;
 
+    private ArrayList<CheckBoxTableCell> checkBoxes = new ArrayList<CheckBoxTableCell>();
+
     // private boolean setAll;
     // #endregion
 
@@ -397,6 +402,11 @@ public class Controller implements Initializable {
 
         // Add request button (same as add button, but listed for clarity)
         newOrderButton.setDisable(viewMode);
+
+        // Flagged check boxes
+        for(int i=0; i<checkBoxes.size(); i++){
+            checkBoxes.get(i).setDisable(viewMode);
+        }
     }
 
     @FXML
@@ -553,6 +563,8 @@ public class Controller implements Initializable {
             titleOrdersTable.getItems().setAll(getRequests(selectedTitle.getId(), -9));
             titleNumberRequestsText.setText(
                     "This Title Currently has " + getNumberRequests(selectedTitle.getId()) + " Customer Requests");
+            titleTotalRequestsText.setText(
+                    "And has had " + getNumberRequestsTotal(selectedTitle.getId()) + " Requests Total");
 
         } catch (SQLException ex) {
             try {
@@ -706,6 +718,7 @@ public class Controller implements Initializable {
                 "This Title Currently has %s Customer Requests",
                 getNumberRequests(selectedTitle.getId()));
         titleNumberRequestsText.setText(numberRequests);
+        titleTotalRequestsText.setText("And has had "+getNumberRequestsTotal(selectedTitle.getId())+" Requests Total");
     }
 
     /**
@@ -1280,6 +1293,47 @@ public class Controller implements Initializable {
      * 
      * @param titleId The title to count orders for
      * @return The number of orders
+     */
+    private int getNumberRequestsTotal(int titleId) {
+        int ordersCount = 0;
+        ResultSet result;
+        Statement s;
+        try {
+            /*String sql = String.format("""
+                    SELECT COUNT(*) FROM ORDERS
+                    WHERE titleID = %s
+                    """, titleId);*/
+            String sql = """
+                SELECT ct.CustomerID, ct.TitleID, ct.DateAdded, ct.DateRemoved,
+                    c.FirstName, c.LastName, t.Title
+                FROM CustomerTitles ct
+                JOIN Customers c ON ct.CustomerID = c.CustomerID
+                JOIN Titles t ON ct.TitleID = t.TitleID
+                ORDER BY ct.DateAdded DESC
+                """;
+
+            s = conn.createStatement();
+            result = s.executeQuery(sql);
+            while (result.next()) {
+                //ordersCount = result.getInt(1);
+                if(titleId == result.getInt("TitleID"))
+                    ordersCount++;
+            }
+            result.close();
+            s.close();
+        } catch (SQLException sqlExcept) {
+            Log.LogEvent("SQL Exception", sqlExcept.getMessage());
+            sqlExcept.printStackTrace();
+        }
+
+        return ordersCount;
+    }
+
+    /**
+     * Gets the Title from its specified id
+     * 
+     * @param titleId The title id to get
+     * @return The Title itself
      */
     private Title getTitleByID(int titleId) {
         for (Title title : getTitles()) {
@@ -1870,7 +1924,13 @@ public class Controller implements Initializable {
 
         // Populate columns for Title Table, sort by title column
         titleFlaggedColumn.setCellValueFactory(c -> c.getValue().flaggedProperty());
-        titleFlaggedColumn.setCellFactory(tc -> new CheckBoxTableCell<>());
+        checkBoxes = new ArrayList<CheckBoxTableCell>(); //Resets checkBoxes so it doesn't get clogged up with repeated entries
+        titleFlaggedColumn.setCellFactory(tc -> {
+            CheckBoxTableCell cell = new CheckBoxTableCell<>();
+            cell.setDisable(viewMode); //Set the cells to ViewMode on init
+            checkBoxes.add(cell); //Adds cells to checkBoxes so they can be kept track of
+            return cell;
+        });
         titleTitleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
         titleProductIdColumn.setCellValueFactory(new PropertyValueFactory<>("productId"));
         titlePriceColumn.setCellValueFactory(cell -> {
@@ -2201,8 +2261,6 @@ public class Controller implements Initializable {
                     }
 
                     titleNotesText.setText(newSelection.getNotes());
-                    String numberRequests = String.format("This Title Currently has %s Customer Requests",
-                            getNumberRequests(newSelection.getId()));
                     LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
 
                     if (newSelection.getDateFlagged() != null) {
@@ -2221,7 +2279,8 @@ public class Controller implements Initializable {
                         titleDateFlagged.setText("Never");
                         titleDateFlaggedNoticeText.setVisible(true);
                     }
-                    titleNumberRequestsText.setText(numberRequests);
+                    titleNumberRequestsText.setText(String.format("This Title Currently has %s Customer Requests", getNumberRequests(newSelection.getId())));
+                    titleTotalRequestsText.setText(String.format("And has had %s Requests Total", getNumberRequestsTotal(newSelection.getId())));
 
                     editTitleButton.setDisable(viewMode);
 
@@ -2237,6 +2296,7 @@ public class Controller implements Initializable {
                     titleNotesText.setText("-----");
                     titleDateFlagged.setText("-----");
                     titleNumberRequestsText.setText("");
+                    titleTotalRequestsText.setText("");
 
                     boolean oldTitleFlag = false;
                     LocalDate sixMonthsAgo = LocalDate.now().minusMonths(6);
