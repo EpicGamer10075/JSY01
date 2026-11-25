@@ -214,7 +214,8 @@
                     <Label fx:id="titleTitleText" onMouseClicked="#handleTitleClick" style="-fx-cursor: hand;" textOverrun="WORD_ELLIPSIS" wrapText="true" GridPane.columnIndex="0" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2" />
                     <Text fx:id="titleDateFlagged" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                     <Text fx:id="titleDateFlaggedNoticeText" fill="#de7d00" strokeType="OUTSIDE" strokeWidth="0.0" text="This Title Has Not Been Flagged in Over Six Months" visible="false" wrappingWidth="105.0" GridPane.columnIndex="1" />
-                    <Text fx:id="titleNumberRequestsText" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="213.4580078125" GridPane.columnIndex="2" />
+                    <Text fx:id="titleNumberRequestsText" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="213.4580078125" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <Text fx:id="titleTotalRequestsText" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="213.4580078125" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                     <Text fill="#666666" strokeType="OUTSIDE" strokeWidth="0.0" text="Product ID:" underline="true" GridPane.rowIndex="3" />
                     <Text fill="#666666" strokeType="OUTSIDE" strokeWidth="0.0" text="Price:" underline="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                     <Text fx:id="titleProductIdText" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.rowIndex="4" />
