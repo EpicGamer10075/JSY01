@@ -2,7 +2,7 @@ This is the GitHub Repository for the JSY01 project of CSCI 4970 (Capstone Proje
 
 The list of tasks:
 <ul>
-  <li>Add Request behavior</li><ul>
+  <li>Add Request behavior (Complete M2)</li><ul>
     <li>The “Add Request” button should open a pane where a request is allowed to be input</li>
   </ul>
   <li>Undo button</li><ul>
@@ -11,14 +11,14 @@ The list of tasks:
   <li>Add Tag Request button</li><ul>
     <li>The “Add Tag Request” button should be investigated and debugged</li>
   </ul>
-  <li>Edit Mode login improvements</li><ul>
-    <li>The current Edit Mode should notify the user about Caps Lock</li>
+  <li>Edit Mode login improvements (Complete M2)</li><ul>
+    <li>The current Edit Mode should notify the user about Caps Lock (No consistent way to detect CAPS, so this fails)</li>
     <li>If the login fails, a popup should explain why.</li>
   </ul>
   <li>Main search bar</li><ul>
     <li>The main search bar should be able to be double-clicked to clear it</li>
   </ul>
-  <li>Historical customer and title data</li><ul>
+  <li>Historical customer and title data (Complete M3)</li><ul>
     <li>The application should begin preserving historical request data.</li>
     <li>For each customer, we should retain:</li><ul>
       <li>Previous title requests</li>
@@ -30,7 +30,7 @@ The list of tasks:
       <li>The number of times the title has been requested</li>
     </ul>
   </ul>
-  <li>Flag toggle in View Mode</li><ul>
+  <li>Flag toggle in View Mode (Complete M3)</li><ul>
     <li>The Flag toggle should be disabled while the application is in View Mode</li>
   </ul>
   <li>New Customer fields</li><ul>
