@@ -1,5 +1,8 @@
 package org.unocapstone.dragonslair;
 
+import java.time.LocalDate;
+import java.sql.Date;
+
 /**
  * A Customer that has the ability to request orders. A Customer
  * consists of a name, phone number, email address, and unique ID
@@ -16,6 +19,8 @@ public class Customer {
     private int id;
     private boolean noRequests;
     private boolean delinquent;
+	private Date dateCreated;
+	private Date dateLastFlagged;
 
     /**
      * Constructor. Assigns the values provided to their associated fields.
@@ -24,8 +29,10 @@ public class Customer {
      * @param phone phone number of the customer
      * @param email Email address of the customer
      * @param notes Notes for the customer
+	 * @param dateCreated Creation date of the customer
+	 * @param dateLastFlagged Previous date the customer was flagged as Delinq
      */
-    public Customer(String firstName, String lastName, String phone, String email, String notes, boolean delinquent) {
+    public Customer(String firstName, String lastName, String phone, String email, String notes, boolean delinquent, Date dateCreated, Date dateLastFlagged) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
@@ -33,9 +40,11 @@ public class Customer {
         this.notes = notes;
         this.fullName = lastName + ", " + firstName;
         this.delinquent = delinquent;
+		this.dateCreated = dateCreated;
+		this.dateLastFlagged = dateLastFlagged;
     }
 
-    /**
+	/**
      * Constructor. Assigns the values provided to their associated fields.
      * @param id ID of the customer, assigned by the database
      * @param firstName First name of the customer
@@ -53,6 +62,30 @@ public class Customer {
         this.notes = notes;
         this.fullName = lastName + ", " + firstName;
         this.delinquent = delinquent;
+		this.dateCreated = Date.valueOf(LocalDate.now());
+		this.dateLastFlagged = null;
+    }
+	
+    /**
+     * Constructor. Assigns the values provided to their associated fields.
+     * @param id ID of the customer, assigned by the database
+     * @param firstName First name of the customer
+     * @param lastName Last name of the customer
+     * @param phone phone number of the customer
+     * @param email Email address of the customer
+     * @param notes notes for the customer
+     */
+    public Customer(int id, String firstName, String lastName, String phone, String email, String notes, boolean delinquent, Date dateCreated, Date dateLastFlagged) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.phone = phone;
+        this.email = email;
+        this.notes = notes;
+        this.fullName = lastName + ", " + firstName;
+        this.delinquent = delinquent;
+		this.dateCreated = dateCreated;
+		this.dateLastFlagged = dateLastFlagged;
     }
 
     /**
@@ -201,11 +234,44 @@ public class Customer {
     {
         delinquent = customerSucks;
     }
+	
+	/**
+     * Gets the creation date of the Customer
+     * @return The date the customer's profile was created 
+     */
+    public Date getDateCreated() {
+        return dateCreated;
+    }
+
+    /**
+     * Sets the creation date of the Customer
+     * @param dateCreated The date the customer's profile was created 
+     */
+    public void setDateCreated(Date firstName) {
+        this.dateCreated = dateCreated;
+    }
+	
+	/**
+     * Gets the last flagged date of the Customer
+     * @return The previous date the customer was flagged as delinquent (null if not been flagged)
+     */
+    public Date getDateLastFlagged() {
+        return dateLastFlagged;
+    }
+
+    /**
+     * Gets the last flagged date of the Customer
+     * @param dateCreated The previous date the customer was flagged as delinquent
+     */
+    public void setDateLastFlagged(Date firstName) {
+        this.dateLastFlagged = dateLastFlagged;
+    }
 
     public boolean equals(Customer c)
     {
         return this.firstName.equals(c.getFirstName()) && this.lastName.equals(c.getLastName())
                 && this.phone.equals(c.getPhone()) && this.email.equals(c.getEmail())
-                && this.notes.equals(c.getNotes());
+                && this.notes.equals(c.getNotes()) && this.dateCreated.equals(c.getDateCreated())
+				&& this.dateLastFlagged.equals(c.getDateLastFlagged());
     }
 }
