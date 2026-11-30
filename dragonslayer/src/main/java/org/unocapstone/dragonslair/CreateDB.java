@@ -2,11 +2,16 @@ package org.unocapstone.dragonslair;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-//import java.sql.PreparedStatement;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.Date;
+import java.time.LocalDate;
 
-//import java.util.ArrayList;
+import java.util.ArrayList;
+
+import org.unocapstone.dragonslair.Log;
 
 /**
  * This class provides a way to create a database for the application.
@@ -14,7 +19,8 @@ import java.sql.Statement;
 public class CreateDB {
     static Settings settings = new Settings();
     public static void main(String args[]) {
-        new CreateDB().go();
+        CreateDB cdb = new CreateDB();
+		cdb.convertCustomers();
         System.out.println("CreateDB finished.");
         Log.LogEvent("Database Created", "Created a new database at: " + settings.getSetting("dbLocation") + ";create=true");
     }
@@ -51,7 +57,9 @@ public class CreateDB {
                         Notes varchar(255),
                         DELINQUENT boolean default false not null,
                         DateRemoved DATE,
-                        PRIMARY KEY (CustomerID)
+                        PRIMARY KEY (CustomerID),
+						DateCreated DATE,
+						DateLastFlagged DATE
                     )""");
             System.out.println("Created table Customer");
 
@@ -143,6 +151,55 @@ public class CreateDB {
 //                sqle.printStackTrace();
 //            }
 //        }
+    }
+	
+	void convertCustomers() {
+        System.out.println("Converting Customers DB");
+
+        try {
+            String dbName = "derbyDB";
+
+            Connection conn = DriverManager.getConnection("jdbc:derby:" + settings.getSetting("dbLocation") + ";create=true");
+
+            System.out.println("Connected to db " + dbName);
+            conn.setAutoCommit(false);
+			
+			Statement s = conn.createStatement();
+			//s.execute("ALTER TABLE Customers ADD dateCreated DATE"); //DEFAULT '2025-11-11'
+			//s.execute("ALTER TABLE Customers ADD dateLastFlagged DATE");
+			
+			ResultSet results = s.executeQuery("select * from Customers ORDER BY LASTNAME");
+			while (results.next()) {
+                int customerId = results.getInt(1);
+                String firstName = results.getString(2);
+                String lastName = results.getString(3);
+                String phone = results.getString(4);
+                String email = results.getString(5);
+                String notes = results.getString(6);
+                boolean delinquent = results.getBoolean(7);
+				Date dateRemoved = results.getDate(8);
+				String dateCreated;
+				String dateLastFlagged;
+				if( results.getDate(9) != null ){
+					dateCreated = results.getDate(9).toString();
+				}else{
+					dateCreated = "null";
+				}
+				if( results.getDate(10) != null ){
+					dateLastFlagged = results.getDate(10).toString();
+				}else{
+					dateLastFlagged = "null";
+				}
+				Log.LogEvent("Customer Converted", "Converted Customer - " + firstName + " " + lastName + " - phone: " + phone + " - email: " + email + " - notes:" + notes + " - dateCreated:" + dateCreated.toString() + " - dateLastFlagged:" + dateLastFlagged.toString());
+			}
+
+            conn.commit();
+            System.out.println("Committed the transaction");
+        } catch (SQLException sqle) {
+            Log.LogEvent("SQL Exception", sqle.getMessage());
+            sqle.printStackTrace();
+        }
+
     }
 }
 
