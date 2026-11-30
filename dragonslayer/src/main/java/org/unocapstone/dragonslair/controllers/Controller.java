@@ -156,6 +156,10 @@ public class Controller implements Initializable {
     private TableColumn<Customer, String> customerEmailColumn;
     @FXML
     private TableColumn<Customer, String> customerNotesColumn;
+	@FXML
+    private TableColumn<Customer, Date> customerDateCreatedColumn;
+    @FXML
+    private TableColumn<Customer, Date> customerDateLastFlaggedColumn;
 
     @FXML
     private TableView<Title> titleTable;
@@ -253,6 +257,10 @@ public class Controller implements Initializable {
     private Text customerNotesText;
     @FXML
     private Text delinqNoticeText;
+	@FXML
+	private Text customerDateCreatedText;
+	@FXML
+	private Text customerDateLastFlaggedText;
 
     @FXML
     private Button editCustomerButton;
@@ -828,6 +836,25 @@ public class Controller implements Initializable {
                 return false;
             }
         }
+		// make sure Customers has dateCreated and dateLastFlagged
+		try {
+            s = conn.createStatement();
+			//sql = "ALTER TABLE Customers ADD Delinquent BOOLEAN";
+			s.execute("ALTER TABLE Customers ADD dateCreated DATE");
+			s.execute("ALTER TABLE Customers ADD dateLastFlagged DATE");
+			Log.LogEvent("SQL Worked", "New Customer Columns added");
+            //s.execute(sql);
+        } catch (SQLException sqlExcept) {
+            if (sqlExcept.getSQLState().equals("X0Y32")) {
+                System.out.println("Customer table already contains dateCreated or dateLastFlagged");
+				Log.LogEvent("SQL Failed", "New Customer Columns already present");
+            }
+            else {
+                Log.LogEvent("SQL Exception", sqlExcept.getMessage());
+                sqlExcept.printStackTrace();
+                return false;
+            }
+        }
 
         // make sure that CustomerTitles exists
         try {
@@ -990,7 +1017,7 @@ public class Controller implements Initializable {
         // For data safety, create a copy of the customer to avoid data modification of the original list.
         for (Customer c: storedCustomers)
         {
-            Customer copy = new Customer(c.getId(), c.getFirstName(), c.getLastName(), c.getPhone(), c.getEmail(), c.getNotes(), c.getDelinquent());
+            Customer copy = new Customer(c.getId(), c.getFirstName(), c.getLastName(), c.getPhone(), c.getEmail(), c.getNotes(), c.getDelinquent(), c.getDateCreated(), c.getDateLastFlagged());
             // Order # for customer is already calculated within invalidateCustomers()
             copy.setNoRequests(c.getNoRequests());
             customers.add(copy);
@@ -1805,6 +1832,8 @@ public class Controller implements Initializable {
         customerPhoneColumn.setCellValueFactory(new PropertyValueFactory<>("phone"));
         customerEmailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
         customerNotesColumn.setCellValueFactory(new PropertyValueFactory<>("notes"));
+		customerDateCreatedColumn.setCellValueFactory(new PropertyValueFactory<>("dateCreated"));
+        customerDateLastFlaggedColumn.setCellValueFactory(new PropertyValueFactory<>("dateLastFlagged"));
         // Ensure cell text color follows selection + yellow-highlight logic
         Callback<TableColumn<Customer, String>, TableCell<Customer, String>> customerCellFactory = col ->
                 new TableCell<Customer, String>() {
@@ -1819,12 +1848,28 @@ public class Controller implements Initializable {
                             // Let CSS control the text color. We only provide the text value here.
                     }
                 };
+		
+		Callback<TableColumn<Customer, Date>, TableCell<Customer, Date>> customerCellFactoryDate = col ->
+                new TableCell<Customer, Date>() {
+                    @Override
+                    protected void updateItem(Date item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (empty || item == null) {
+                                setText("");
+                                return;
+                            }
+                            setText(item.toString());
+                            // Let CSS control the text color. We only provide the text value here.
+                    }
+                };
 
         customerLastNameColumn.setCellFactory(customerCellFactory);
         customerFirstNameColumn.setCellFactory(customerCellFactory);
         customerPhoneColumn.setCellFactory(customerCellFactory);
         customerEmailColumn.setCellFactory(customerCellFactory);
         customerNotesColumn.setCellFactory(customerCellFactory);
+		customerDateCreatedColumn.setCellFactory(customerCellFactoryDate);
+        customerDateLastFlaggedColumn.setCellFactory(customerCellFactoryDate);
         customerTable.getItems().setAll(this.getCustomers());
         customerTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         customerTable.setRowFactory(customer -> {
@@ -2175,6 +2220,8 @@ public class Controller implements Initializable {
                     customerPhoneText.setText(newSelection.getPhone());
                     customerEmailText.setText(newSelection.getEmail());
                     customerNotesText.setText(newSelection.getNotes());
+					customerDateCreatedText.setText(newSelection.getDateCreated().toString());
+					customerDateLastFlaggedText.setText(newSelection.getDateLastFlagged().toString());
     
                     if(newSelection.getDelinquent())
                     {
@@ -2197,6 +2244,8 @@ public class Controller implements Initializable {
                 customerPhoneText.setText("-----");
                 customerEmailText.setText("-----");
                 customerNotesText.setText("-----");
+				customerDateCreatedText.setText("-----");
+                customerDateLastFlaggedText.setText("-----");
 
                 newOrderButton.setDisable(true);
                 newTagOrderButton.setDisable(viewMode);
@@ -2582,6 +2631,8 @@ public class Controller implements Initializable {
                 customerPhoneText.setText("");
                 customerEmailText.setText("");
                 customerNotesText.setText("");
+				customerDateCreatedText.setText("");
+                customerDateLastFlaggedText.setText("");
 
                 // titleTable.getItems().setAll(getTitles());
                 // if (customerTable.getSelectionModel().getSelectedItem() != null) {
@@ -2839,6 +2890,8 @@ public class Controller implements Initializable {
                         customerPhoneText.setText("");
                         customerEmailText.setText("");
                         customerNotesText.setText("");
+						customerDateCreatedText.setText("");
+						customerDateLastFlaggedText.setText("");
 
                         this.loadReportsTab();
                     }
@@ -4481,29 +4534,38 @@ public class Controller implements Initializable {
         }
         boolean currentStatus = customerTable.getSelectionModel().getSelectedItem().getDelinquent();
         Integer customerID = customerTable.getSelectionModel().getSelectedItem().getId();
+		Date customerDateLastFlagged = Date.valueOf(LocalDate.now()); //customerTable.getSelectionModel().getSelectedItem().getDateLastFlagged();
         PreparedStatement s = null;
         String sql;
-        if (currentStatus == false)
-            sql = """
+		try {
+			if (currentStatus == false){
+				sql = """
                     UPDATE Customers
-                    SET DELINQUENT = TRUE
+                    SET DELINQUENT = TRUE, DateLastFlagged = ?
                     WHERE CUSTOMERID = ?
-                    """;
-        else
-            sql = """
-                    UPDATE Customers
-                    SET DELINQUENT = FALSE
-                    WHERE CUSTOMERID = ?
-                    """;
-        try {
-            s = conn.prepareStatement(sql);
-            s.setString(1, Integer.toString(customerID));
-            s.executeUpdate();
-            s.close();
-        } catch (SQLException sqlExcept) {
-            Log.LogEvent("SQL Exception", sqlExcept.getMessage());
-            sqlExcept.printStackTrace();
-        }
+					""";
+				s = conn.prepareStatement(sql);
+				s.setString(2, Integer.toString(customerID));
+				s.setDate(1, customerDateLastFlagged);
+				s.executeUpdate();
+				s.close();
+			}else{
+				sql = """
+						UPDATE Customers
+						SET DELINQUENT = FALSE
+						WHERE CUSTOMERID = ?
+						""";
+				s = conn.prepareStatement(sql);
+				s.setString(1, Integer.toString(customerID));
+				s.executeUpdate();
+				s.close();
+			}
+			invalidateCustomers(); //refresh Customer table (does deselect current one, unfortunately)
+			customerTable.getItems().setAll(getCustomers());
+		} catch (SQLException sqlExcept) {
+			Log.LogEvent("SQL Exception", sqlExcept.getMessage());
+			sqlExcept.printStackTrace();
+		}        
 
         delinqNoticeText.setVisible(!delinqNoticeText.isVisible());
         customerTable.getSelectionModel().getSelectedItem()
@@ -4679,6 +4741,7 @@ public class Controller implements Initializable {
         try {
             conn = DriverManager.getConnection("jdbc:derby:" + settings.getSetting("dbLocation"));
             setLastDBLocation(settings.getSetting("dbLocation"));
+			CreateDB.main(null); //prints Customer table to log
         } catch (SQLException e) {
             if (e.getErrorCode() == 40000) {
                 e.printStackTrace();
@@ -5233,12 +5296,12 @@ public class Controller implements Initializable {
             // Adding a JOIN query to reduce performance bottlenecks
             // Note: DATEREMOVED must be in GROUP BY even though WHERE filters it to NULL
             ResultSet results = s.executeQuery(
-                "SELECT c.CUSTOMERID, c.FIRSTNAME, c.LASTNAME, c.PHONE, c.EMAIL, c.NOTES, c.DELINQUENT, COUNT(o.TITLEID) as order_count " +
+                "SELECT c.CUSTOMERID, c.FIRSTNAME, c.LASTNAME, c.PHONE, c.EMAIL, c.NOTES, c.DELINQUENT, c.DATECREATED, c.DATELASTFLAGGED, COUNT(o.TITLEID) as order_count " +
                 "FROM CUSTOMERS c " +
                 "LEFT JOIN ORDERS o ON c.CUSTOMERID = o.CUSTOMERID " +
                 "WHERE c.DATEREMOVED IS NULL " +
-                "GROUP BY c.CUSTOMERID, c.FIRSTNAME, c.LASTNAME, c.PHONE, c.EMAIL, c.NOTES, c.DELINQUENT " +
-                "ORDER BY c.LASTNAME"
+                "GROUP BY c.CUSTOMERID, c.FIRSTNAME, c.LASTNAME, c.PHONE, c.EMAIL, c.NOTES, c.DELINQUENT, c.DATECREATED, c.DATELASTFLAGGED"// +
+                //"ORDER BY c.LASTNAME"
             );
 
             while (results.next()) {
@@ -5250,9 +5313,10 @@ public class Controller implements Initializable {
                 String notes = results.getString("NOTES");
                 boolean delinquent = results.getBoolean("DELINQUENT");
                 int orderCount = results.getInt("order_count");
-
-                // storedCustomers.add(new Customer(customerId, firstName, lastName, phone, email, notes, delinquent));
-                Customer customer = new Customer(customerId, firstName, lastName, phone, email, notes, delinquent);
+				Date dateCreated = results.getDate("DATECREATED");
+				Date dateLastFlagged = results.getDate("DATELASTFLAGGED");
+                Customer customer = new Customer(customerId, firstName, lastName, phone, email, notes, delinquent, dateCreated, dateLastFlagged);
+				//storedCustomers.add(customer);
                 customer.setNoRequests(orderCount == 0);
                 storedCustomers.add(customer);
             }
@@ -5263,7 +5327,7 @@ public class Controller implements Initializable {
 
 
         } catch (SQLException sqlExcept) {
-            Log.LogEvent("SQL Exception", sqlExcept.getMessage());
+            Log.LogEvent("SQL Exception Line 5269", sqlExcept.getMessage());
             sqlExcept.printStackTrace();
         }
     }
@@ -5444,12 +5508,14 @@ public class Controller implements Initializable {
                 String email = results.getString(5);
                 String notes = results.getString(6);
                 boolean delinquent = results.getBoolean(7);
-                customers.add(new Customer(customerId, firstName, lastName, phone, email, notes, delinquent));
+				Date dateCreated = results.getDate(9);
+				Date dateLastFlagged = results.getDate(10);
+                customers.add(new Customer(customerId, firstName, lastName, phone, email, notes, delinquent, dateCreated, dateLastFlagged));
             }
             results.close();
             s.close();
         } catch (SQLException sqlExcept) {
-            Log.LogEvent("SQL Exception", sqlExcept.getMessage());
+            Log.LogEvent("SQL Exception Line 5457", sqlExcept.getMessage());
             sqlExcept.printStackTrace();
         }
 
@@ -5654,7 +5720,7 @@ public class Controller implements Initializable {
     public void addCustomers(ArrayList<Customer> customers) throws SQLException {
         for (Customer c : customers) {
             PreparedStatement insert = null;
-            String sql = "INSERT INTO Customers (firstname, lastname, phone, email, notes) VALUES (?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO Customers (firstname, lastname, phone, email, notes, dateCreated, dateLastFlagged) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
             insert = conn.prepareStatement(sql);
             insert.setString(1, c.getFirstName());
@@ -5662,6 +5728,8 @@ public class Controller implements Initializable {
             insert.setString(3, c.getPhone());
             insert.setString(4, c.getEmail());
             insert.setString(5, c.getNotes());
+			insert.setDate(6, c.getDateCreated());
+			insert.setDate(7, c.getDateLastFlagged());
             // int rowsAffected =
             insert.executeUpdate();
 
