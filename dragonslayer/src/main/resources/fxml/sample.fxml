@@ -38,11 +38,13 @@
           <children>
             <TableView fx:id="customerTable" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="500.0" AnchorPane.topAnchor="80.0">
               <columns>
-                <TableColumn fx:id="customerLastNameColumn" prefWidth="100.0" text="Last Name" />
-                <TableColumn fx:id="customerFirstNameColumn" prefWidth="100.0" text="First Name" />
-                <TableColumn fx:id="customerPhoneColumn" prefWidth="125.0" text="Phone Number" />
-                <TableColumn fx:id="customerEmailColumn" prefWidth="165.0" text="Email" />
-                <TableColumn fx:id="customerNotesColumn" prefWidth="150.0" text="Notes" />
+                <TableColumn fx:id="customerLastNameColumn" prefWidth="80.0" text="Last Name" />
+                <TableColumn fx:id="customerFirstNameColumn" prefWidth="80.0" text="First Name" />
+                <TableColumn fx:id="customerPhoneColumn" prefWidth="100.0" text="Phone Number" />
+                <TableColumn fx:id="customerEmailColumn" prefWidth="125.0" text="Email" />
+                <TableColumn fx:id="customerNotesColumn" prefWidth="120.0" text="Notes" />
+				<TableColumn fx:id="customerDateCreatedColumn" prefWidth="80.0" text="DateCreated" />
+				<TableColumn fx:id="customerDateLastFlaggedColumn" prefWidth="80.0" text="DateLastFlagged" />
               </columns>
             </TableView>
             <VBox alignment="CENTER" prefHeight="749.0" prefWidth="476.0" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
@@ -76,6 +78,8 @@
                     <Text fx:id="customerPhoneText" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.rowIndex="4" />
                     <Text fx:id="customerEmailText" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                     <Text fx:id="customerNotesText" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.rowIndex="6" />
+					<Text fx:id="customerDateCreatedText" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+					<Text fx:id="customerDateLastFlaggedText" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="2" GridPane.rowIndex="6" />
                     <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Customer Details">
                       <font>
                         <Font name="SansSerif Bold Italic" size="14.0" />
