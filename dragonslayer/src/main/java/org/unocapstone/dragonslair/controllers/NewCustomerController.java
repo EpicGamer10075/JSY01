@@ -11,6 +11,8 @@ import java.net.URL;
 import java.sql.*;
 import java.util.ResourceBundle;
 
+import java.time.LocalDate;
+
 import org.unocapstone.dragonslair.Log;
 import org.unocapstone.dragonslair.PhoneNumberFilter;
 
@@ -58,10 +60,11 @@ public class NewCustomerController implements Initializable {
         String phone = newCustomerPhone.getText();
         String email = newCustomerEmail.getText();
         String notes = newCustomerNotes.getText();
+		LocalDate dateCreated = LocalDate.now();
 
         Statement get = null;
         PreparedStatement insert = null;
-        String sql = "INSERT INTO Customers (firstname, lastname, phone, email, notes) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Customers (firstname, lastname, phone, email, notes, dateCreated) VALUES (?, ?, ?, ?, ?, ?)";
         try
         {
             get = conn.createStatement();
@@ -96,13 +99,14 @@ public class NewCustomerController implements Initializable {
             insert.setString(3, phone);
             insert.setString(4, email);
             insert.setString(5, notes);
+			insert.setDate(6, Date.valueOf(dateCreated));
             //int rowsAffected = 
             insert.executeUpdate();
 
             insert.close();
 
             customerWasAdded = true;
-            Log.LogEvent("Customer Added", "Added Customer - " + firstName + " " + lastName + " - phone: " + phone + " - email: " + email + " - notes:" + notes);
+            Log.LogEvent("Customer Added", "Added Customer - " + firstName + " " + lastName + " - phone: " + phone + " - email: " + email + " - notes:" + notes + " - dateCreated:" + dateCreated.toString());
         }
         catch (SQLException sqlExcept)
         {
