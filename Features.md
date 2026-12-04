@@ -58,7 +58,7 @@ Ideally:
 - It should also appear grayed out or otherwise visually disabled. _(Not possible without changing the checkboxes' entire visual design)_ 
 </br>
 
-8. New Customer fields (COULD) </br>
+8. New Customer fields (COULD) _COMPLETE, Milestone 4_ </br>
 Two new fields need to be added to the Customer data:
 - Creation Date — automatically populated whenever a new customer is created.
 - Last Flagged Date — stores the most recent date that customer was flagged.
