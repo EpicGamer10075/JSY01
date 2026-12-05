@@ -1,0 +1,28 @@
+var classorg_1_1unocapstone_1_1dragonslair_1_1_customer =
+[
+    [ "Customer", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a3d8b97efad46cbcdfc5b06c2b383c015", null ],
+    [ "Customer", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ae0b55d7d1deec9b261ebcf6cc6839572", null ],
+    [ "Customer", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a41868e0dea9dfaf51389830c05366c42", null ],
+    [ "getDateCreated", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a12dfe368496d970891130fa02e45ebed", null ],
+    [ "getDateLastFlagged", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a2b72114338607c64270c2d9166011b9d", null ],
+    [ "getDelinquent", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a0a03f26670f0658e29f0120d3c0df9b4", null ],
+    [ "getEmail", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a0de24252f35c98f4453159305266ad92", null ],
+    [ "getFirstName", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ab00d6c60544aaf992b8a83c7cd3dbc97", null ],
+    [ "getFullName", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a2db24843d1281b5c55c68d4ee0e241b5", null ],
+    [ "getId", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ae1acc9d0488b329bd652e9b7e1fee93d", null ],
+    [ "getLastName", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a396e63f0a15b0c6fe75e8e3b95cd6c1c", null ],
+    [ "getNoRequests", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ad9da814f441a053219d9d9afe8db5ada", null ],
+    [ "getNotes", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a6c3bfd8fa709cedbaaa4cf6f5258e0b6", null ],
+    [ "getPhone", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#af6fad19f5fc4e6802a04fb8910a41293", null ],
+    [ "getRealName", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a419026b4effc248881d42e3c6f64fac6", null ],
+    [ "setDateCreated", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#afb66e636bcdc14dfe7e011f69919a1b1", null ],
+    [ "setDateLastFlagged", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ae14ed05542c253abbdd938ca80a3ff61", null ],
+    [ "setDelinquent", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a4c48a2dd25fa9396dd7b8e1bd23fc3b2", null ],
+    [ "setEmail", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a70240b69456f24dc74c3852e077497a1", null ],
+    [ "setFirstName", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a4dfc756455ccb62875f945894f17b7e2", null ],
+    [ "setFullName", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ab713bf4861cba8a10e78d04118c9c5d2", null ],
+    [ "setLastName", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ae4f487a1faa8eeff465a615991656c62", null ],
+    [ "setNoRequests", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#afd2de5215b342070b27a0631e331b633", null ],
+    [ "setNotes", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#a060b5afc90e3512fdcc5fa9e13e1b9d7", null ],
+    [ "setPhone", "classorg_1_1unocapstone_1_1dragonslair_1_1_customer.html#ae55ef258026692f05767592078439404", null ]
+];
