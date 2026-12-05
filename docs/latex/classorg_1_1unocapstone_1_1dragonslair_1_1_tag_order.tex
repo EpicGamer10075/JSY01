@@ -1,0 +1,182 @@
+\doxysection{org.\+unocapstone.\+dragonslair.\+Tag\+Order Class Reference}
+\hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order}{}\label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+Inheritance diagram for org.\+unocapstone.\+dragonslair.\+Tag\+Order:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a39b188ae4fb5c7f1d993d200285abd4a}{Tag\+Order}} (int customer\+Id, String or\+Include\+Tags, String and\+Include\+Tags, String exclude\+Tags, int quantity)
+\item 
+Array\+List$<$ Integer $>$ \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a80094dd21f1d40e24452ee5c856e8fe0}{get\+Targets}} (Observable\+List$<$ \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title}} $>$ titles)
+\item 
+String \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a2bf8537b1fc3d7d8c7c9d615303c3bc6}{get\+Target\+Display}} ()
+\item 
+int \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_aaaaa3b5a7761b8bd0d1f682f13f3a9a4}{get\+Customer\+Id}} ()
+\item 
+String \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a8ef4bdaabe8fe12e85349413de9f0cd2}{get\+Tags}} ()
+\item 
+String \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a1a9cb88082f3ca6cf085eab5e39beb3b}{get\+And\+Include\+Tags}} ()
+\item 
+String \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_ad79c8ef4d3a2f994898d429367dfc390}{get\+Or\+Include\+Tags}} ()
+\item 
+String \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_ad65ce742824aeff0d94498d7e602bba2}{get\+Exclude\+Tags}} ()
+\item 
+int \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a9d603330a804dd4302f143ee89ffdddd}{get\+Quantity}} ()
+\item 
+int \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a99f62429c24bbbfb196545dd0e71c61e}{get\+Issue}} ()
+\item 
+void \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a40eb971ac1679485477c200d7ee2239c}{set\+Quantity}} (int quantity)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+An \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_order}{Order} relating a \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} and a customer. Every order has a customer that is requesting it and a title that is to be requested. Every order must also have a specified quantity. 
+
+\label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_doc-constructors}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a39b188ae4fb5c7f1d993d200285abd4a}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!TagOrder@{TagOrder}}
+\index{TagOrder@{TagOrder}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{TagOrder()}{TagOrder()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a39b188ae4fb5c7f1d993d200285abd4a} 
+org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+Tag\+Order (\begin{DoxyParamCaption}\item[{int}]{customer\+Id}{, }\item[{String}]{or\+Include\+Tags}{, }\item[{String}]{and\+Include\+Tags}{, }\item[{String}]{exclude\+Tags}{, }\item[{int}]{quantity}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructor. Sets the values for the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_order}{Order} equal to the values provided. 
+\begin{DoxyParams}{Parameters}
+{\em customer\+Id} & ID of the customer requesting the order \\
+\hline
+{\em quantity} & Number of copies of the title that are requested \\
+\hline
+{\em issue} & Specific issue number to request \\
+\hline
+\end{DoxyParams}
+
+
+\label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_doc-func-members}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a1a9cb88082f3ca6cf085eab5e39beb3b}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getAndIncludeTags@{getAndIncludeTags}}
+\index{getAndIncludeTags@{getAndIncludeTags}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getAndIncludeTags()}{getAndIncludeTags()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a1a9cb88082f3ca6cf085eab5e39beb3b} 
+String org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+And\+Include\+Tags (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order \begin{DoxyReturn}{Returns}
+Name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order 
+\end{DoxyReturn}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_aaaaa3b5a7761b8bd0d1f682f13f3a9a4}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getCustomerId@{getCustomerId}}
+\index{getCustomerId@{getCustomerId}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getCustomerId()}{getCustomerId()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_aaaaa3b5a7761b8bd0d1f682f13f3a9a4} 
+int org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Customer\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets ID of \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_customer}{Customer} for this \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_order}{Order} \begin{DoxyReturn}{Returns}
+\doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_customer}{Customer} ID for this \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_order}{Order} 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interfaceorg_1_1unocapstone_1_1dragonslair_1_1_order_display_ad57169a847b0e6e40bc3889acb001cdd}{org.\+unocapstone.\+dragonslair.\+Order\+Display}}.
+
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_ad65ce742824aeff0d94498d7e602bba2}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getExcludeTags@{getExcludeTags}}
+\index{getExcludeTags@{getExcludeTags}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getExcludeTags()}{getExcludeTags()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_ad65ce742824aeff0d94498d7e602bba2} 
+String org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Exclude\+Tags (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order \begin{DoxyReturn}{Returns}
+Name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order 
+\end{DoxyReturn}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a99f62429c24bbbfb196545dd0e71c61e}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getIssue@{getIssue}}
+\index{getIssue@{getIssue}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getIssue()}{getIssue()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a99f62429c24bbbfb196545dd0e71c61e} 
+int org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Issue (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets the specific issue \# for this order \begin{DoxyReturn}{Returns}
+Issue \# for this order 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interfaceorg_1_1unocapstone_1_1dragonslair_1_1_order_display_aaea755d8a54c6bfbdc00bc8350957a68}{org.\+unocapstone.\+dragonslair.\+Order\+Display}}.
+
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_ad79c8ef4d3a2f994898d429367dfc390}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getOrIncludeTags@{getOrIncludeTags}}
+\index{getOrIncludeTags@{getOrIncludeTags}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getOrIncludeTags()}{getOrIncludeTags()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_ad79c8ef4d3a2f994898d429367dfc390} 
+String org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Or\+Include\+Tags (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order \begin{DoxyReturn}{Returns}
+Name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order 
+\end{DoxyReturn}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a9d603330a804dd4302f143ee89ffdddd}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getQuantity@{getQuantity}}
+\index{getQuantity@{getQuantity}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getQuantity()}{getQuantity()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a9d603330a804dd4302f143ee89ffdddd} 
+int org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Quantity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets the quantity of copies for this order \begin{DoxyReturn}{Returns}
+Quantity for this order 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interfaceorg_1_1unocapstone_1_1dragonslair_1_1_order_display_a96fe0efed0414d3a2006e75ae1e5e724}{org.\+unocapstone.\+dragonslair.\+Order\+Display}}.
+
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a8ef4bdaabe8fe12e85349413de9f0cd2}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getTags@{getTags}}
+\index{getTags@{getTags}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getTags()}{getTags()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a8ef4bdaabe8fe12e85349413de9f0cd2} 
+String org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Tags (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order \begin{DoxyReturn}{Returns}
+Name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order 
+\end{DoxyReturn}
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a2bf8537b1fc3d7d8c7c9d615303c3bc6}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getTargetDisplay@{getTargetDisplay}}
+\index{getTargetDisplay@{getTargetDisplay}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getTargetDisplay()}{getTargetDisplay()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a2bf8537b1fc3d7d8c7c9d615303c3bc6} 
+String org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Target\+Display (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order \begin{DoxyReturn}{Returns}
+Name of the \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interfaceorg_1_1unocapstone_1_1dragonslair_1_1_order_display_a3b6e594d388b21a8c160e1cc8167f023}{org.\+unocapstone.\+dragonslair.\+Order\+Display}}.
+
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a80094dd21f1d40e24452ee5c856e8fe0}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!getTargets@{getTargets}}
+\index{getTargets@{getTargets}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{getTargets()}{getTargets()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a80094dd21f1d40e24452ee5c856e8fe0} 
+Array\+List$<$ Integer $>$ org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+get\+Targets (\begin{DoxyParamCaption}\item[{Observable\+List$<$ \doxymbox{\hyperlink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title}} $>$}]{titles}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Gets ID of \doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} for this order \begin{DoxyReturn}{Returns}
+\doxylink{classorg_1_1unocapstone_1_1dragonslair_1_1_title}{Title} ID for this order 
+\end{DoxyReturn}
+
+
+Implements \doxymbox{\hyperlink{interfaceorg_1_1unocapstone_1_1dragonslair_1_1_order_display_a299f7b09b061404be31e863b60340aa6}{org.\+unocapstone.\+dragonslair.\+Order\+Display}}.
+
+\Hypertarget{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a40eb971ac1679485477c200d7ee2239c}\index{org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}!setQuantity@{setQuantity}}
+\index{setQuantity@{setQuantity}!org.unocapstone.dragonslair.TagOrder@{org.unocapstone.dragonslair.TagOrder}}
+\doxysubsubsection{\texorpdfstring{setQuantity()}{setQuantity()}}
+{\footnotesize\ttfamily \label{classorg_1_1unocapstone_1_1dragonslair_1_1_tag_order_a40eb971ac1679485477c200d7ee2239c} 
+void org.\+unocapstone.\+dragonslair.\+Tag\+Order.\+set\+Quantity (\begin{DoxyParamCaption}\item[{int}]{quantity}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Sets the quantity of copies for this order 
+\begin{DoxyParams}{Parameters}
+{\em quantity} & Quantity for this order \\
+\hline
+\end{DoxyParams}
+
+
+Implements \doxymbox{\hyperlink{interfaceorg_1_1unocapstone_1_1dragonslair_1_1_order_display_a6926138f652aa38ed2ccfe2fec6661d7}{org.\+unocapstone.\+dragonslair.\+Order\+Display}}.
+
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+C:\+/\+\+Users/\+\+Epic\+G/\+\+Desktop/\+4970/\+\+Dragon\+Slayer\+V5-\/main/\+dragonslayer/\+src/\+main/\+java/\+org/\+unocapstone/\+dragonslair/Tag\+Order.\+java\end{DoxyCompactItemize}
